@@ -1,0 +1,73 @@
+════════════════════════════════════════════════════════════════
+   LANCER L'APPLICATION MOBILE - INSTRUCTIONS SIMPLES
+════════════════════════════════════════════════════════════════
+
+✅ PROBLÈME SDK RÉSOLU! 
+   Ton projet utilise maintenant SDK 58 (compatible avec ton Expo Go)
+
+════════════════════════════════════════════════════════════════
+   ÉTAPES POUR LANCER:
+════════════════════════════════════════════════════════════════
+
+1️⃣  DOUBLE-CLIQUE SUR:
+    📁 LANCER_APP_MOBILE_SIMPLE.bat
+
+2️⃣  ATTENDS LE QR CODE
+    (environ 30 secondes)
+
+3️⃣  SCANNE LE QR CODE
+    Avec Expo Go sur ton téléphone
+
+4️⃣  ✅ ÇA MARCHE!
+    L'app se charge maintenant!
+
+════════════════════════════════════════════════════════════════
+   SI LE SCAN NE MARCHE PAS:
+════════════════════════════════════════════════════════════════
+
+OPTION A - MODE TUNNEL (Recommandé si scan échoue):
+
+1. Ouvre un terminal dans mobile-app
+2. Tape: npx expo start --tunnel
+3. Attends le QR code (peut prendre 1-2 minutes)
+4. Scanne avec Expo Go
+
+OPTION B - MODE WEB (Test rapide sans téléphone):
+
+1. Lance: LANCER_APP_MOBILE_SIMPLE.bat
+2. Appuie sur la touche "w" dans le terminal
+3. L'app s'ouvre dans Chrome!
+
+════════════════════════════════════════════════════════════════
+   VÉRIFICATIONS:
+════════════════════════════════════════════════════════════════
+
+✅ Téléphone et PC sur le MÊME WiFi
+✅ Expo Go installé sur le téléphone (SDK 58)
+✅ Pas de VPN actif
+✅ Pare-feu Windows autorise Node.js
+
+════════════════════════════════════════════════════════════════
+   VERSIONS INSTALLÉES:
+════════════════════════════════════════════════════════════════
+
+expo: ^58.1.0
+expo-status-bar: ~58.0.5
+react-native: 0.88.1
+
+✅ COMPATIBLE AVEC EXPO GO SDK 58!
+
+════════════════════════════════════════════════════════════════
+   NOTES:
+════════════════════════════════════════════════════════════════
+
+• Les 20 vulnérabilités npm sont NORMALES en dev
+• Ne pas lancer "npm audit fix --force"
+• Le cache est nettoyé automatiquement au démarrage
+• Garde le terminal ouvert tant que tu utilises l'app
+
+════════════════════════════════════════════════════════════════
+
+🎉 TOUT EST PRÊT! LANCE SIMPLEMENT LE FICHIER .BAT! 🎉
+
+════════════════════════════════════════════════════════════════

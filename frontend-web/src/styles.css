@@ -1,0 +1,667 @@
+/* ==========================================================================
+   STYLE GLOBAL & DESIGN SYSTEM INSTITUTIONNEL
+   Couleur Principale : #0B7A4F (Vert Banque)
+   Accent Sombre      : #0A0F0D (Noir Encre)
+   Fond               : #FFFFFF / #EDF1EE (Blanc & Gris Vert clair)
+   Police d'Écriture Globale : 'Varela Round', sans-serif
+   ========================================================================== */
+
+:root {
+  --primary: #0B7A4F;
+  /* Vert Banque */
+  --primary-hover: #095E3D;
+  /* Vert Banque Foncé */
+  --primary-subtle: #E8F5EE;
+  /* Vert Très Clair */
+  --primary-border: #B7DFC8;
+  /* Bordure Verte Douce */
+  --primary-glow: rgba(11, 122, 79, 0.22);
+
+  --ink: #0A0F0D;
+  /* Noir Encre (sections & sidebar) */
+  --ink-soft: #16211B;
+
+  --slate-900: #18181B;
+  --slate-800: #27272A;
+  --slate-700: #3F3F46;
+  --slate-600: #52525B;
+  --slate-500: #71717A;
+  --slate-400: #A1A1AA;
+  --slate-300: #D4D4D8;
+  --slate-200: #E4E4E7;
+  --slate-100: #F4F4F5;
+  --slate-50: #F6F9F7;
+  /* Fond Vert Très Pâle */
+
+  --emerald-600: #0D7A4D;
+  --emerald-500: #10B981;
+  --emerald-50: #ECFDF5;
+
+  --amber-600: #D97706;
+  /* Ambre (niveaux de risque) */
+  --amber-500: #F59E0B;
+  --amber-50: #FFFBEB;
+
+  --rose-600: #E11D48;
+  --rose-500: #F43F5E;
+  --rose-50: #FFF1F2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Varela Round', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--slate-800);
+  background-color: #EDF1EE;
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+input,
+select,
+textarea,
+label {
+  font-family: 'Varela Round', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: 'Varela Round', sans-serif !important;
+  letter-spacing: -0.01em;
+}
+
+.font-mono,
+code,
+pre,
+kbd {
+  font-family: 'JetBrains Mono', monospace !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   PAGE DE CONNEXION CINÉMATIQUE (HARMONISÉE AVEC L'IMAGE)
+   ========================================================================== */
+.login-cinematic-wrapper {
+  min-height: 100vh;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #FFFFFF;
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .login-cinematic-wrapper {
+    flex-direction: row;
+    overflow: hidden;
+  }
+}
+
+.login-cinematic-left {
+  position: relative;
+  min-height: 380px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem;
+  color: #ffffff;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+@media (min-width: 1024px) {
+  .login-cinematic-left {
+    width: 41.666667%;
+    min-height: 100vh;
+    padding: 3rem;
+  }
+}
+
+.login-cinematic-bg-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.95) contrast(1.05);
+  z-index: 1;
+}
+
+.login-cinematic-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(6, 20, 13, 0.86) 0%, rgba(11, 122, 79, 0.60) 55%, rgba(10, 15, 13, 0.50) 100%);
+  backdrop-filter: blur(0px);
+  z-index: 2;
+}
+
+.login-cinematic-right {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem;
+  background-color: #FFFFFF;
+  overflow-y: auto;
+}
+
+@media (min-width: 1024px) {
+  .login-cinematic-right {
+    width: 58.333333%;
+    padding: 3.5rem;
+  }
+}
+
+/* ==========================================================================
+   COMPORTEMENT 3D OFF-CANVAS SURFACE
+   ========================================================================== */
+.app-surface-transition {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: left center;
+  will-change: transform, border-radius;
+}
+
+#app-surface {
+  background-color: #ffffff !important;
+}
+
+.app-surface-open {
+  transform: translateX(315px) scale(0.86);
+  border-radius: 36px !important;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35) !important;
+  overflow: hidden;
+  filter: none !important;
+  opacity: 1 !important;
+  background-color: #ffffff !important;
+}
+
+#app-surface-overlay {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (max-width: 640px) {
+  .app-surface-open {
+    transform: translateX(290px) scale(0.88);
+    border-radius: 28px !important;
+  }
+}
+
+/* ==========================================================================
+   CARTES PREMIUM ET COMPOSANTS
+   ========================================================================== */
+.premium-card {
+  background: #ffffff;
+  border: 1px solid rgba(228, 228, 231, 0.90);
+  border-radius: 22px;
+  box-shadow: 0 4px 20px -2px rgba(24, 24, 27, 0.04), 0 2px 6px -1px rgba(24, 24, 27, 0.02);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card:hover {
+  box-shadow: 0 12px 28px -4px rgba(24, 24, 27, 0.07), 0 4px 12px -2px rgba(24, 24, 27, 0.03);
+}
+
+/* ==========================================================================
+   BOUTONS ET BADGES
+   ========================================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  background-color: var(--primary);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(11, 122, 79, 0.26);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(11, 122, 79, 0.34);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: var(--slate-700);
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1px solid var(--slate-200);
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-white:hover:not(:disabled) {
+  background-color: #F0FAF4;
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Badges de risque & statut */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  border: 1px solid transparent;
+  white-space: nowrap !important;
+}
+
+.badge-faible {
+  background: var(--emerald-50);
+  color: var(--emerald-600);
+  border-color: #A7F3D0;
+}
+
+.badge-moyen {
+  background: var(--amber-50);
+  color: var(--amber-600);
+  border-color: #FDE68A;
+}
+
+.badge-eleve {
+  background: var(--rose-50);
+  color: var(--rose-600);
+  border-color: #FECACA;
+}
+
+.badge-encours {
+  background: var(--amber-50);
+  color: var(--amber-600);
+  border-color: #FDE68A;
+}
+
+.badge-neutral {
+  background: #F4F4F5;
+  color: #52525B;
+  border-color: #E4E4E7;
+}
+
+/* ==========================================================================
+   INPUTS ET FORMULAIRES
+   ========================================================================== */
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--slate-200);
+  background-color: #ffffff;
+  color: var(--slate-800);
+  font-size: 13.5px;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3.5px rgba(11, 122, 79, 0.14);
+}
+
+/* ==========================================================================
+   TABLEAUX HAUT DE GAMME (STYLE CHALEUREUX & ERGONOMIQUE)
+   ========================================================================== */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(228, 228, 231, 0.85);
+  margin-top: 10px;
+}
+
+.table-responsive::-webkit-scrollbar,
+.overflow-x-auto::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.table-responsive::-webkit-scrollbar-track,
+.overflow-x-auto::-webkit-scrollbar-track {
+  background: #F6F9F7;
+  border-radius: 999px;
+}
+
+.table-responsive::-webkit-scrollbar-thumb,
+.overflow-x-auto::-webkit-scrollbar-thumb {
+  background: #D4D4D8;
+  border-radius: 999px;
+  border: 2px solid #F6F9F7;
+}
+
+.table-responsive::-webkit-scrollbar-thumb:hover,
+.overflow-x-auto::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+.custom-table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  font-size: 12.5px;
+  text-align: left;
+}
+
+.custom-table thead {
+  background-color: transparent;
+}
+
+.custom-table th {
+  text-align: left;
+  padding: 6px 18px 10px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #71717A;
+  background-color: transparent;
+  border: none;
+  border-bottom: 1.5px solid #E8F5EE;
+  white-space: nowrap !important;
+}
+
+.custom-table td {
+  padding: 14px 18px;
+  background-color: #FFFFFF;
+  border-top: 1px solid #ECEFED;
+  border-bottom: 1px solid #ECEFED;
+  color: #18181B;
+  vertical-align: middle;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums;
+  transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.custom-table td:first-child {
+  border-left: 1px solid #ECEFED;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+}
+
+.custom-table td:last-child {
+  border-right: 1px solid #ECEFED;
+  border-top-right-radius: 16px;
+  border-bottom-right-radius: 16px;
+}
+
+.custom-table th *,
+.custom-table td * {
+  white-space: nowrap !important;
+}
+
+.custom-table tbody tr {
+  box-shadow: 0 1px 2px rgba(10, 15, 13, 0.03);
+  border-radius: 16px;
+  transition: transform 0.15s ease, box-shadow 0.18s ease;
+}
+
+.custom-table tbody tr:hover td {
+  background-color: #F4FBF7 !important;
+  border-top-color: #B7DFC8;
+  border-bottom-color: #B7DFC8;
+}
+
+.custom-table tbody tr:hover td:first-child {
+  border-left-color: #B7DFC8;
+}
+
+.custom-table tbody tr:hover td:last-child {
+  border-right-color: #B7DFC8;
+}
+
+.custom-table tbody tr:hover {
+  box-shadow: 0 4px 14px rgba(11, 122, 79, 0.08);
+}
+
+/* Scrollbar discrète */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
+
+/* ==========================================================================
+   IMPRESSION RAPPORT
+   ========================================================================== */
+
+/* Préparation du contenu pour l'impression */
+.print-container {
+  position: relative;
+}
+
+.print-content {
+  background: white !important;
+}
+
+@media print {
+
+  /* Reset de base */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  body,
+  html,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Masquer les éléments de navigation */
+  aside,
+  .no-print,
+  #app-surface-overlay,
+  nav,
+  button:not(.print-keep),
+  .btn-primary:not(.print-keep),
+  .btn-white:not(.print-keep),
+  header,
+  footer,
+  .sidebar,
+  [class*="sidebar"],
+  [class*="menu"] {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  /* Container principal */
+  #app-surface {
+    position: static !important;
+    transform: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    background: #ffffff !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Zone de contenu */
+  .page-scroll-area {
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+  }
+
+  /* Conteneur d'impression */
+  .print-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-content {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 20px !important;
+    margin: 0 !important;
+    background: white !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Cartes et conteneurs */
+  .premium-card,
+  .card {
+    box-shadow: none !important;
+    border: 1px solid #d4d4d8 !important;
+    page-break-inside: avoid !important;
+    margin-bottom: 10px !important;
+    background: white !important;
+  }
+
+  /* Grilles et colonnes */
+  .grid-2,
+  .grid {
+    display: block !important;
+  }
+
+  .grid-2>*,
+  .grid>* {
+    width: 100% !important;
+    margin-bottom: 15px !important;
+  }
+
+  /* Textes */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    page-break-after: avoid !important;
+    color: #000000 !important;
+  }
+
+  /* Préserver les couleurs des badges de risque */
+  .badge,
+  .badge-faible,
+  .badge-moyen,
+  .badge-eleve {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Tables */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  table th,
+  table td {
+    padding: 8px !important;
+    border: 1px solid #ddd !important;
+  }
+
+  /* Pagination */
+  @page {
+    margin: 1.5cm;
+    size: A4 portrait;
+  }
+
+  /* Éviter les coupures */
+  table,
+  figure,
+  img {
+    page-break-inside: avoid !important;
+  }
+
+  /* Forcer l'affichage du contenu principal */
+  main,
+  article,
+  section {
+    display: block !important;
+    width: 100% !important;
+  }
+}
