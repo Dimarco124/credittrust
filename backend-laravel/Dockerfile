@@ -11,6 +11,7 @@ RUN apk add --no-cache \
     zip \
     unzip \
     git \
+    ca-certificates \
     && docker-php-ext-install pdo pdo_mysql mbstring exif pcntl bcmath gd
 
 # Install Composer
