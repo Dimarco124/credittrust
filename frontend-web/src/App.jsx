@@ -5,6 +5,9 @@ import {
   getStoredUser,
   saveAuthSession,
   clearAuthSession,
+  getCachedData,
+  setCachedData,
+  wakeUpApi,
   formatFcfa,
   formatDateTime,
 } from './api';
@@ -56,12 +59,12 @@ export default function App() {
   const [loading, setLoading] = useState(false);
   const [scoringLoadingId, setScoringLoadingId] = useState(null);
 
-  // Données
-  const [dashboard, setDashboard] = useState(null);
-  const [dossiers, setDossiers] = useState([]);
+  // Données (initialisées depuis le cache sessionStorage pour un affichage instantané)
+  const [dashboard, setDashboard] = useState(() => getCachedData('dashboard', null));
+  const [dossiers, setDossiers] = useState(() => getCachedData('dossiers', []));
   const [selectedDossier, setSelectedDossier] = useState(null);
   const [rapportData, setRapportData] = useState(null);
-  const [evaluations, setEvaluations] = useState([]);
+  const [evaluations, setEvaluations] = useState(() => getCachedData('evaluations', []));
   const [usersList, setUsersList] = useState([]);
   const [modelSettings, setModelSettings] = useState(null);
 
@@ -118,23 +121,32 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Pré-réveiller l'API dès la page de connexion pour éviter le cold start
+  useEffect(() => {
+    if (!user) wakeUpApi();
+  }, [user]);
+
   // Chargements API
   const loadDashboard = useCallback(async () => {
+    const hasCache = Boolean(getCachedData('dashboard', null));
     try {
-      setLoading(true);
+      if (!hasCache) setLoading(true);
       const res = await apiRequest('/dashboard');
       setDashboard(res.data);
+      setCachedData('dashboard', res.data);
     } catch (err) {
       if (err.status === 401) setUser(null);
       else notify('error', err.message);
     } finally {
-      setLoading(false);
+      if (!hasCache) setLoading(false);
     }
   }, []);
 
   const loadDossiers = useCallback(async () => {
+    const isUnfiltered = !searchQuery.trim() && !filterStatut && !filterVille && !filterRisque;
+    const hasCache = isUnfiltered && getCachedData('dossiers', []).length > 0;
     try {
-      setLoading(true);
+      if (!hasCache) setLoading(true);
       const params = new URLSearchParams();
       if (searchQuery.trim()) params.set('search', searchQuery.trim());
       if (filterStatut) params.set('statut', filterStatut);
@@ -142,23 +154,28 @@ export default function App() {
       if (filterRisque) params.set('niveau_risque', filterRisque);
 
       const res = await apiRequest(`/dossiers?${params.toString()}`);
-      setDossiers(res.data || []);
+      const list = res.data || [];
+      setDossiers(list);
+      if (isUnfiltered) setCachedData('dossiers', list);
     } catch (err) {
       notify('error', err.message);
     } finally {
-      setLoading(false);
+      if (!hasCache) setLoading(false);
     }
   }, [searchQuery, filterStatut, filterVille, filterRisque]);
 
   const loadEvaluations = useCallback(async () => {
+    const hasCache = getCachedData('evaluations', []).length > 0;
     try {
-      setLoading(true);
+      if (!hasCache) setLoading(true);
       const res = await apiRequest('/evaluations');
-      setEvaluations(res.data || []);
+      const list = res.data || [];
+      setEvaluations(list);
+      setCachedData('evaluations', list);
     } catch (err) {
       notify('error', err.message);
     } finally {
-      setLoading(false);
+      if (!hasCache) setLoading(false);
     }
   }, []);
 
@@ -230,6 +247,9 @@ export default function App() {
       // ignore
     }
     clearAuthSession();
+    setDashboard(null);
+    setDossiers([]);
+    setEvaluations([]);
     setUser(null);
     setMenuOpen(false);
   };
@@ -1058,6 +1078,34 @@ export default function App() {
                 title: `Hello, ${user.nom_complet}`,
                 subtitle: "Côte d'Ivoire • 2026 • Plateforme de Scoring",
               })}
+
+              {!dashboard && (
+                <div className="space-y-5 animate-pulse">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                    <div className="premium-card p-6 lg:col-span-7 h-52 flex flex-col justify-between">
+                      <div className="h-5 w-44 bg-slate-200 rounded-full"></div>
+                      <div className="h-10 w-64 bg-slate-200 rounded-xl"></div>
+                      <div className="flex gap-3">
+                        <div className="h-9 w-36 bg-emerald-100 rounded-full"></div>
+                        <div className="h-9 w-36 bg-slate-100 rounded-full"></div>
+                      </div>
+                    </div>
+                    <div className="p-6 lg:col-span-5 h-52 rounded-3xl bg-emerald-800/20 flex flex-col justify-between">
+                      <div className="h-5 w-32 bg-emerald-900/20 rounded-full"></div>
+                      <div className="h-10 w-40 bg-emerald-900/20 rounded-xl"></div>
+                      <div className="h-4 w-52 bg-emerald-900/20 rounded-full"></div>
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    {[1, 2, 3, 4].map((i) => (
+                      <div key={i} className="premium-card p-5 h-28 flex flex-col justify-between">
+                        <div className="h-4 w-24 bg-slate-200 rounded-full"></div>
+                        <div className="h-7 w-16 bg-slate-200 rounded-lg"></div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
               {dashboard && (
                 <>

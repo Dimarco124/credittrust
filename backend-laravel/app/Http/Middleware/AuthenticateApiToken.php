@@ -51,11 +51,13 @@ class AuthenticateApiToken
             ], 403);
         }
 
-        // Prolongation de la session après activité (ex: 2 heures d'inactivité max - BNF03)
-        $apiToken->update([
-            'last_used_at' => now(),
-            'expires_at' => now()->addHours(2),
-        ]);
+        // Prolongation de la session après activité (throttlée toutes les 5 min pour éviter un UPDATE DB à chaque GET)
+        if (!$apiToken->last_used_at || $apiToken->last_used_at->lt(now()->subMinutes(5))) {
+            $apiToken->update([
+                'last_used_at' => now(),
+                'expires_at' => now()->addHours(2),
+            ]);
+        }
 
         Auth::setUser($user);
         $request->setUserResolver(fn () => $user);

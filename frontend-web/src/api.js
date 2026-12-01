@@ -21,6 +21,38 @@ export function saveAuthSession(token, user) {
 export function clearAuthSession() {
   localStorage.removeItem('creditrust_token');
   localStorage.removeItem('creditrust_user');
+  clearCachedData();
+}
+
+export function getCachedData(key, fallback = null) {
+  try {
+    const raw = sessionStorage.getItem(`creditrust_cache_${key}`);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+export function setCachedData(key, value) {
+  try {
+    sessionStorage.setItem(`creditrust_cache_${key}`, JSON.stringify(value));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+export function clearCachedData() {
+  try {
+    ['dashboard', 'dossiers', 'evaluations'].forEach((k) => {
+      sessionStorage.removeItem(`creditrust_cache_${k}`);
+    });
+  } catch {
+    // ignore
+  }
+}
+
+export function wakeUpApi() {
+  fetch(`${API_BASE}/ping`, { method: 'GET' }).catch(() => {});
 }
 
 export async function apiRequest(path, options = {}) {

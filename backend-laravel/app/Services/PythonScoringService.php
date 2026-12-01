@@ -33,7 +33,7 @@ class PythonScoringService
         if (!empty($httpUrl)) {
             try {
                 \Log::info('Tentative de connexion au serveur Python HTTP: ' . $httpUrl);
-                $response = Http::timeout(10)->post(rtrim($httpUrl, '/') . '/predict', $variables);
+                $response = Http::timeout(45)->post(rtrim($httpUrl, '/') . '/predict', $variables);
                 
                 if (!$response->successful()) {
                     // Serveur HTTP non disponible, basculer vers mode direct

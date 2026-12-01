@@ -13,6 +13,9 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
+// 0. Ping rapide (keep-alive sans requête DB)
+Route::get('/ping', [DashboardController::class, 'ping']);
+
 // 1. Authentification publique (BF01)
 Route::post('/auth/login', [AuthController::class, 'login']);
 
